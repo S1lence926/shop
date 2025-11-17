@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛍️ TechStore - Магазин электроники</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <h1>🎯 TechStore</h1>
+                <p>Лучшие гаджеты по лучшим ценам</p>
+            </div>
+            <div class="cart-summary" onclick="toggleCart()">
+                <span id="cartCount">0</span> товаров • 
+                <span id="totalAmountHeader">0</span>₸
+                <div class="cart-icon">🛒</div>
+            </div>
+        </header>
+
+        <!-- Фильтры и поиск -->
+        <section class="filters">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="🔍 Поиск товаров..." class="search-input">
+            </div>
+            <div class="filter-controls">
+                <select id="categorySelect" class="filter-select">
+                    <option value="all">Все категории</option>
+                    <option value="phones">📱 Смартфоны</option>
+                    <option value="laptops">💻 Ноутбуки</option>
+                    <option value="audio">🎧 Аудио</option>
+                    <option value="tablets">📟 Планшеты</option>
+                    <option value="wearables">⌚ Гаджеты</option>
+                    <option value="gaming">🎮 Игры</option>
+                    <option value="accessories">🔧 Аксессуары</option>
+                </select>
+                <select id="sortSelect" class="filter-select">
+                    <option value="default">По умолчанию</option>
+                    <option value="name">По имени (А-Я)</option>
+                    <option value="name-desc">По имени (Я-А)</option>
+                    <option value="price">По цене (возр.)</option>
+                    <option value="price-desc">По цене (убыв.)</option>
+                    <option value="popular">По популярности</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Основной контент -->
+        <div class="main-content">
+            <!-- Секция товаров -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h2>🔥 Популярные товары</h2>
+                    <div class="products-count">Найдено: <span id="productsCount">0</span> товаров</div>
+                </div>
+                <div id="productsGrid" class="products-grid">
+                    <!-- Товары будут здесь -->
+                </div>
+            </section>
+
+            <!-- Секция корзины -->
+            <section id="cartSection" class="cart-section">
+                <div class="cart-header">
+                    <h2>🛒 Ваша корзина</h2>
+                    <div class="cart-actions">
+                        <button onclick="store.clearCart()" class="btn-clear">🗑️ Очистить всё</button>
+                        <button onclick="toggleCart()" class="btn-close">✕</button>
+                    </div>
+                </div>
+                
+                <div id="cartItems" class="cart-items">
+                    <!-- Товары в корзине будут здесь -->
+                </div>
+                
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <div class="total-line">
+                            <span>Товары:</span>
+                            <span id="itemsTotal">0₸</span>
+                        </div>
+                        <div class="total-line">
+                            <span>Доставка:</span>
+                            <span id="deliveryCost">0₸</span>
+                        </div>
+                        <div class="total-line discount">
+                            <span>Скидка:</span>
+                            <span id="discountAmount">-0₸</span>
+                        </div>
+                        <div class="total-line final-total">
+                            <strong>Итого к оплате:</strong>
+                            <strong id="finalTotal">0₸</strong>
+                        </div>
+                    </div>
+                    
+                    <button onclick="checkout()" class="btn-checkout" id="checkoutBtn">
+                        💳 Перейти к оплате
+                    </button>
+                    
+                    <div class="promo-section">
+                        <input type="text" id="promoInput" placeholder="Промокод" class="promo-input">
+                        <button onclick="applyPromo()" class="btn-promo">Применить</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
